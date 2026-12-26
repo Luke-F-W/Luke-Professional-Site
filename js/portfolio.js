@@ -213,7 +213,13 @@ function postItem(item) {
 
   return wrap;
 }
-
+function showPosts(box, posts, start = 0) {
+  box.append(...posts.slice(start, start + 2).map(postItem));
+  if (start + 2 >= posts.length) return;
+  const more = el("button", { className: "btn", type: "button", textContent: "Show more posts" });
+  more.onclick = () => { more.remove(); showPosts(box, posts, start + 2); };
+  box.append(more);
+}
 async function loadPosts() {
   const box = $("posts-list");
 
@@ -227,7 +233,8 @@ async function loadPosts() {
 
     if (!posts.length) throw new Error("No posts in feed.");
 
-    box.replaceChildren(...posts.map(postItem));
+    box.replaceChildren();
+    showPosts(box, posts);
     $("posts-tools").hidden = true;
 
   } catch (error) {

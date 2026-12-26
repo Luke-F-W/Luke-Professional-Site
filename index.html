@@ -1,622 +1,139 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5d7650">
+<script>
+(function () {
+  var t;
+  try { t = localStorage.getItem("portfolio-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = t;
+})();
+</script>
 
-"use strict";
+<title>Luke Walsh | Software Developer, Limerick, Ireland</title>
+<meta name="description" content="Luke Walsh, software developer in Limerick, Ireland. Immersive Software Engineering (LM173) student at the University of Limerick. Programming projects, posts and contact.">
+<meta name="author" content="Luke Walsh">
+<meta name="robots" content="index, follow, max-image-preview:large">
 
-/* ---------- Configuration ---------- */
+<link rel="canonical" href="https://lukewalsh.dev/">
 
-const BASE =
-  "https://raw.githubusercontent.com/Luke-F-W/Luke-F-W/refs/heads/main/LukeFW.dev/";
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luke Walsh">
+<meta property="og:title" content="Luke Walsh | Software Developer, Limerick, Ireland">
+<meta property="og:description" content="Software developer in Limerick studying Immersive Software Engineering (LM173) at the University of Limerick. Projects, posts and contact.">
+<meta property="og:url" content="https://lukewalsh.dev/">
+<meta property="og:locale" content="en_IE">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Luke Walsh | Software Developer, Limerick, Ireland">
+<meta name="twitter:description" content="Software developer in Limerick studying Immersive Software Engineering (LM173) at the University of Limerick.">
 
-const README_URL = BASE + "lukeprof.md";
-const PROJECTS_URL = BASE + "Projects.json";
-const CONTACT_URL = BASE + "Contact.json";
-const FEED_URL = BASE + "linkedinfeed.json";
-
-const EMBED_PREFIX = "https://www.linkedin.com/embed/";
-
-const $ = (id) => document.getElementById(id);
-
-const el = (tag, props = {}, ...kids) => {
-  const node = Object.assign(document.createElement(tag), props);
-  node.append(...kids);
-  return node;
-};
-
-const fetchOk = async (url) => {
-  const response = await fetch(url, { cache: "no-cache" });
-
-  if (!response.ok) {
-    throw new Error(`${url} returned ${response.status}`);
-  }
-
-  return response;
-};
-
-const fail = (box, message, error) => {
-  console.error(message, error);
-  box.replaceChildren(
-    el("p", {
-      className: "status",
-      textContent: message,
-    })
-  );
-};
-
-/* ---------- Tabs ---------- */
-
-const TABS = ["about", "projects", "posts", "contact"];
-
-const tabs = [...document.querySelectorAll(".tab")];
-const panels = [...document.querySelectorAll(".panel")];
-
-function currentTab() {
-  const hash = location.hash.slice(1);
-  return TABS.includes(hash) ? hash : "about";
-}
-
-function show(name) {
-  const selected = TABS.includes(name) ? name : "about";
-
-  tabs.forEach((tab) => {
-    const active = tab.dataset.tab === selected;
-
-    tab.setAttribute("aria-selected", String(active));
-    tab.tabIndex = active ? 0 : -1;
-  });
-
-  panels.forEach((panel) => {
-    panel.hidden = panel.id !== `panel-${selected}`;
-  });
-
-  const activeTab = tabs.find(
-    (tab) => tab.dataset.tab === selected
-  );
-
-  if (activeTab) {
-    document.title = `${activeTab.textContent} | Luke Walsh`;
-  }
-
-  window.scrollTo(0, 0);
-}
-
-tabs.forEach((tab, index) => {
-  tab.addEventListener("click", () => {
-    location.hash = tab.dataset.tab;
-  });
-
-  tab.addEventListener("keydown", (event) => {
-    const direction = {
-      ArrowRight: 1,
-      ArrowLeft: -1,
-    }[event.key];
-
-    if (!direction) return;
-
-    event.preventDefault();
-
-    const next =
-      tabs[(index + direction + tabs.length) % tabs.length];
-
-    next.focus();
-    location.hash = next.dataset.tab;
-  });
-});
-
-document.addEventListener("click", (event) => {
-  const target = event.target.closest("[data-go]");
-
-  if (target) {
-    location.hash = target.dataset.go;
-  }
-});
-
-window.addEventListener("hashchange", () => {
-  show(currentTab());
-});
-
-show(currentTab());
-
-/* ---------- Dark / Light Theme ---------- */
-
-const root = document.documentElement;
-const themeToggle = $("theme-toggle");
-
-const themeColor = document.querySelector(
-  'meta[name="theme-color"]'
-);
-
-function applyTheme(theme, save = true) {
-  const selected = theme === "dark" ? "dark" : "light";
-
-  root.dataset.theme = selected;
-
-  const label =
-    selected === "dark"
-      ? "Switch to light mode"
-      : "Switch to dark mode";
-
-  if (themeToggle) {
-    themeToggle.setAttribute("aria-label", label);
-    themeToggle.title = label;
-  }
-
-  if (themeColor) {
-    themeColor.content =
-      selected === "dark" ? "#3a4a33" : "#5d7650";
-  }
-
-  if (save) {
-    try {
-      localStorage.setItem("portfolio-theme", selected);
-    } catch (error) {
-      console.warn("Could not save theme preference.", error);
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://lukewalsh.dev/#website",
+      "url": "https://lukewalsh.dev/",
+      "name": "Luke Walsh",
+      "inLanguage": "en-IE",
+      "publisher": { "@id": "https://lukewalsh.dev/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://lukewalsh.dev/#person",
+      "name": "Luke Walsh",
+      "url": "https://lukewalsh.dev/",
+      "description": "Software developer in Limerick, Ireland, studying Immersive Software Engineering (LM173) at the University of Limerick.",
+      "address": { "@type": "PostalAddress", "addressLocality": "Limerick", "addressCountry": "IE" },
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Limerick", "url": "https://www.ul.ie/" },
+      "knowsAbout": ["Software development", "Software engineering", "Programming", "Python", "JavaScript", "SQL", "Java", "C", "HTML", "CSS"],
+      "sameAs": ["https://linkedin.com/in/luke-f-w/", "https://github.com/Luke-F-W", "https://LukeFW.dev"]
     }
-  }
-}
-
-applyTheme(root.dataset.theme === "dark" ? "dark" : "light", false);
-
-themeToggle?.addEventListener("click", () => {
-  applyTheme(
-    root.dataset.theme === "dark" ? "light" : "dark"
-  );
-});
-
-/* ---------- Local Time ---------- */
-
-const timeFormat = new Intl.DateTimeFormat("en-IE", {
-  timeZone: "Europe/Dublin",
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
-
-function updateTime() {
-  const time = $("local-time");
-
-  if (time) {
-    time.textContent = timeFormat.format(new Date());
-  }
-}
-
-updateTime();
-setInterval(updateTime, 30000);
-
-/* ---------- Markdown Rendering ---------- */
-
-const esc = (text) =>
-  String(text)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-
-function inline(text) {
-  let html = esc(text);
-
-  const code = [];
-
-  html = html.replace(/`([^`]+)`/g, (_, content) => {
-    code.push(content);
-    return `\u0000${code.length - 1}\u0000`;
-  });
-
-  html = html.replace(
-    /\[([^\]]+)\]\(([^)\s]+)\)/g,
-    (_, label, url) => {
-      if (/^(https?:|mailto:|#|\/)/i.test(url)) {
-        return `<a href="${url}">${label}</a>`;
-      }
-
-      return label;
-    }
-  );
-
-  html = html
-    .replace(
-      /\*\*\*(.+?)\*\*\*/g,
-      "<strong><em>$1</em></strong>"
-    )
-    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*(.+?)\*/g, "<em>$1</em>");
-
-  return html.replace(
-    /\u0000(\d+)\u0000/g,
-    (_, index) => `<code>${code[Number(index)]}</code>`
-  );
-}
-
-function markdown(source) {
-  const output = [];
-
-  let paragraph = [];
-  let list = null;
-  let fence = null;
-
-  function end() {
-    if (paragraph.length) {
-      output.push(
-        `<p>${inline(paragraph.join(" "))}</p>`
-      );
-    }
-
-    if (list) {
-      output.push(`</${list}>`);
-    }
-
-    paragraph = [];
-    list = null;
-  }
-
-  function item(tag, text) {
-    if (list !== tag) {
-      end();
-      output.push(`<${tag}>`);
-      list = tag;
-    }
-
-    output.push(`<li>${inline(text)}</li>`);
-  }
-
-  for (const raw of source.split(/\r?\n/)) {
-    const line = raw.trimEnd();
-
-    if (fence) {
-      if (line.startsWith("```")) {
-        output.push(
-          `<pre><code>${esc(fence.join("\n"))}</code></pre>`
-        );
-
-        fence = null;
-      } else {
-        fence.push(raw);
-      }
-
-      continue;
-    }
-
-    let match;
-
-    if (line.startsWith("```")) {
-      end();
-      fence = [];
-    } else if (!line.trim()) {
-      end();
-    } else if ((match = line.match(/^(#{1,6})\s+(.*)$/))) {
-      end();
-
-      const level = Math.min(6, match[1].length + 2);
-
-      output.push(
-        `<h${level}>${inline(match[2])}</h${level}>`
-      );
-    } else if (/^(-{3,}|\*{3,}|_{3,})$/.test(line.trim())) {
-      end();
-      output.push("<hr>");
-    } else if ((match = line.match(/^\s*[-*+]\s+(.*)$/))) {
-      item("ul", match[1]);
-    } else if ((match = line.match(/^\s*\d+[.)]\s+(.*)$/))) {
-      item("ol", match[1]);
-    } else if ((match = line.match(/^>\s?(.*)$/))) {
-      end();
-
-      output.push(
-        `<blockquote><p>${inline(match[1])}</p></blockquote>`
-      );
-    } else {
-      if (list) end();
-      paragraph.push(line.trim());
-    }
-  }
-
-  if (fence) {
-    output.push(
-      `<pre><code>${esc(fence.join("\n"))}</code></pre>`
-    );
-  }
-
-  end();
-
-  return output.join("\n");
-}
-
-/* ---------- About ---------- */
-
-async function loadAbout() {
-  const box = $("readme");
-
-  if (!box) return;
-
-  try {
-    const response = await fetchOk(README_URL);
-    const text = await response.text();
-
-    const filtered = text
-      .split(/\r?\n/)
-      .filter((line) => !line.includes("{{greeting}}"))
-      .join("\n");
-
-    box.innerHTML = markdown(filtered);
-
-  } catch (error) {
-    fail(
-      box,
-      "The about text could not be loaded. Refresh the page to try again.",
-      error
-    );
-  }
-
-  box.removeAttribute("aria-busy");
-}
-
-/* ---------- Themed Images ---------- */
-
-const themedImages = (light, dark) =>
-  [
-    [light, "logo-light"],
-    [dark, "logo-dark"],
   ]
-    .filter(([src]) => typeof src === "string" && src)
-    .map(([src, className]) =>
-      el("img", {
-        src,
-        className,
-        alt: "",
-      })
-    );
-
-/* ---------- Projects ---------- */
-
-function projectItem(project) {
-  const isLogo = typeof project.image !== "string";
-
-  const media = el("span", {
-    className: "project-img" + (isLogo ? " logo" : ""),
-  });
-
-  if (isLogo) {
-    media.append(
-      ...themedImages(
-        project.image?.light,
-        project.image?.dark
-      )
-    );
-  } else if (project.image) {
-    media.append(
-      el("img", {
-        src: project.image,
-        alt: "",
-        loading: "lazy",
-      })
-    );
-  }
-
-  const body = el(
-    "span",
-    { className: "project-body" },
-    el("h3", { textContent: project.name }),
-    el("p", { textContent: project.description })
-  );
-
-  return el(
-    "li",
-    {},
-    el(
-      "a",
-      {
-        className: "project",
-        href: project.url,
-        target: "_blank",
-        rel: "noopener noreferrer",
-      },
-      media,
-      body
-    )
-  );
 }
+</script>
 
-async function loadProjects() {
-  const box = $("project-list");
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/portfolio.css">
+<script src="js/portfolio.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <span class="brand">Luke Walsh</span>
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" data-tab="about">About</button>
+      <button class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" data-tab="projects">Projects</button>
+      <button class="tab" role="tab" id="tab-posts" aria-controls="panel-posts" data-tab="posts">Posts</button>
+      <button class="tab" role="tab" id="tab-contact" aria-controls="panel-contact" data-tab="contact">Contact</button>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
 
-  if (!box) return;
+<main>
+  <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
+    <div class="hero">
+      <div class="wrap">
+        <h1>Luke Walsh</h1>
+        <p>Software developer in Limerick, Ireland, studying Immersive Software Engineering (LM173) at the University of Limerick.</p>
+        <div class="actions">
+          <button class="btn primary" data-go="projects">View projects</button>
+          <button class="btn" data-go="contact">Get in touch</button>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Based in</dt><dd>Limerick, Ireland</dd></div>
+          <div class="fact"><dt>Local time</dt><dd id="local-time">--:--</dd></div>
+          <div class="fact"><dt>Find me</dt><dd class="fact-links" id="hero-links"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="wrap section">
+      <div class="prose" id="readme" aria-busy="true"><p class="status">Loading.</p></div>
+      <noscript>
+        <div class="prose">
+          <p>Luke Walsh is a software developer in Limerick, Ireland, studying Immersive Software Engineering (LM173) at the University of Limerick. He works with Python, JavaScript, SQL, Java and C. Find him on <a href="https://linkedin.com/in/luke-f-w/">LinkedIn</a> and <a href="https://github.com/Luke-F-W">GitHub</a>.</p>
+        </div>
+      </noscript>
+    </div>
+  </section>
 
-  try {
-    const response = await fetchOk(PROJECTS_URL);
-    const data = await response.json();
+  <section class="panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
+    <div class="wrap section">
+      <h2 class="panel-title">Projects</h2>
+      <p class="panel-lede">Things I have built. Each one links to its source or live page.</p>
+      <ul class="project-grid" id="project-list" aria-busy="true"><li><p class="status">Loading.</p></li></ul>
+    </div>
+  </section>
 
-    if (!Array.isArray(data.projects)) {
-      throw new Error("Invalid projects data.");
-    }
+  <section class="panel" id="panel-posts" role="tabpanel" aria-labelledby="tab-posts" hidden>
+    <div class="wrap section">
+      <h2 class="panel-title">Posts</h2>
+      <p class="panel-lede">Recent posts from LinkedIn.</p>
+      <div class="posts" id="posts-list" aria-busy="true"><p class="status">Loading.</p></div>
+    </div>
+  </section>
 
-    box.replaceChildren(
-      ...data.projects.map(projectItem)
-    );
+  <section class="panel" id="panel-contact" role="tabpanel" aria-labelledby="tab-contact" hidden>
+    <div class="wrap section">
+      <h2 class="panel-title">Contact</h2>
+      <p class="panel-lede">The best way to reach me is by email. I'm also on the profiles below.</p>
+      <ul class="contacts" id="contacts-list" aria-busy="true"><li><p class="status">Loading.</p></li></ul>
+    </div>
+  </section>
+</main>
 
-  } catch (error) {
-    fail(
-      box,
-      "Projects could not be loaded. Refresh the page to try again.",
-      error
-    );
-  }
-
-  box.removeAttribute("aria-busy");
-}
-
-/* ---------- LinkedIn Posts: Automatically Load All ---------- */
-
-function loadFrame(wrap, item) {
-  if (wrap.querySelector("iframe")) return;
-
-  const iframe = el("iframe", {
-    src: item.embed,
-    height: Number(item.height) || 640,
-    title:
-      item.type === "repost"
-        ? "Embedded LinkedIn repost"
-        : "Embedded LinkedIn post",
-    allowFullscreen: true,
-    loading: "lazy",
-    referrerPolicy: "strict-origin-when-cross-origin",
-  });
-
-  wrap.append(iframe);
-}
-
-function postItem(item) {
-  const wrap = el("div", {
-    className: "post",
-  });
-
-  const permalink = item.embed
-    .replace(
-      "/embed/feed/update/",
-      "/feed/update/"
-    )
-    .split("?")[0];
-
-  const link = el("a", {
-    href: permalink,
-    target: "_blank",
-    rel: "noopener noreferrer",
-    textContent: "Open on LinkedIn",
-  });
-
-  // All posts are embedded automatically.
-  loadFrame(wrap, item);
-
-  wrap.append(link);
-
-  return wrap;
-}
-
-async function loadPosts() {
-  const box = $("posts-list");
-
-  if (!box) return;
-
-  try {
-    const response = await fetchOk(FEED_URL);
-    const items = await response.json();
-
-    const posts = (
-      Array.isArray(items) ? items : []
-    ).filter(
-      (item) =>
-        item &&
-        typeof item.embed === "string" &&
-        item.embed.startsWith(EMBED_PREFIX)
-    );
-
-    if (!posts.length) {
-      throw new Error("No valid LinkedIn posts found.");
-    }
-
-    box.replaceChildren(
-      ...posts.map(postItem)
-    );
-
-  } catch (error) {
-    fail(
-      box,
-      "Posts could not be loaded. They are also available on LinkedIn, or refresh to try again.",
-      error
-    );
-  }
-
-  box.removeAttribute("aria-busy");
-}
-
-/* ---------- Contacts ---------- */
-
-function contactFields(contact) {
-  return Object.fromEntries(
-    Object.entries(contact).map(([key, value]) => [
-      key.toLowerCase(),
-      value,
-    ])
-  );
-}
-
-function contactItem(contact) {
-  const fields = contactFields(contact);
-
-  const link = el(
-    "a",
-    {
-      href: fields.url,
-    },
-    ...themedImages(
-      fields.lightimage,
-      fields.darkimage
-    ),
-    el("span", {
-      textContent: fields.display,
-    })
-  );
-
-  return el("li", {}, link);
-}
-
-function heroLink(contact) {
-  const fields = contactFields(contact);
-
-  const link = el(
-    "a",
-    {
-      href: fields.url,
-      title: fields.display,
-    },
-    ...themedImages(
-      fields.lightimage,
-      fields.darkimage
-    )
-  );
-
-  link.setAttribute(
-    "aria-label",
-    fields.display
-  );
-
-  return link;
-}
-
-async function loadContacts() {
-  const box = $("contacts-list");
-
-  if (!box) return;
-
-  try {
-    const response = await fetchOk(CONTACT_URL);
-    const data = await response.json();
-
-    const contacts = Object.values(data);
-
-    box.replaceChildren(
-      ...contacts.map(contactItem)
-    );
-
-    const hero = $("hero-links");
-
-    if (hero) {
-      hero.replaceChildren(
-        ...contacts.map(heroLink)
-      );
-    }
-
-  } catch (error) {
-    fail(
-      box,
-      "Contact links could not be loaded. Refresh the page to try again.",
-      error
-    );
-  }
-
-  box.removeAttribute("aria-busy");
-}
-
-/* ---------- Initialise Website ---------- */
-
-loadAbout();
-loadProjects();
-loadPosts();
-loadContacts();
+<footer class="site-footer">
+  <div class="wrap">Luke Walsh, software developer in Limerick, Ireland</div>
+</footer>
+</body>
+</html>
