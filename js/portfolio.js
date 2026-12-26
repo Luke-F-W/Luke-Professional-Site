@@ -26,6 +26,8 @@ const TABS = ["about", "projects", "posts", "contact"];
 const tabs = [...document.querySelectorAll(".tab")];
 const panels = [...document.querySelectorAll(".panel")];
 
+let postsStarted = false;
+
 function show(name) {
   tabs.forEach((tab) => {
     const on = tab.dataset.tab === name;
@@ -36,6 +38,10 @@ function show(name) {
   const label = tabs.find((t) => t.dataset.tab === name).textContent;
   document.title = `${label} | Luke Walsh`;
   window.scrollTo(0, 0);
+  if (name === "posts" && !postsStarted) {
+    postsStarted = true;
+    loadPosts();
+  }
 }
 const current = () => (TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "about");
 
@@ -174,45 +180,23 @@ async function loadProjects() {
   box.removeAttribute("aria-busy");
 }
 
-/* Posts stay as a plain card until the visitor asks for them, so LinkedIn's
-   embed (and its cookie notice) only loads on request. */
-
-function loadFrame(wrap, item) {
-  if (wrap.querySelector("iframe")) return;
-
-  wrap.querySelector(".post-gate")?.remove();
-
-  wrap.append(el("iframe", {
-    src: item.embed,
-    height: Number(item.height) || 640,
-    title: item.type === "repost"
-      ? "Embedded LinkedIn repost"
-      : "Embedded LinkedIn post",
-    allowFullscreen: true,
-    loading: "lazy",
-  }));
-}
-
+/* Same iframe setup as the lukefw.dev feed. */
 function postItem(item) {
-  const wrap = el("div", { className: "post" });
-
   const permalink = item.embed
     .replace("/embed/feed/update/", "/feed/update/")
     .split("?")[0];
 
-  wrap.append(
-    el("a", {
-      href: permalink,
-      target: "_blank",
-      rel: "noopener",
-      textContent: "Open on LinkedIn",
-    })
-  );
-
-  loadFrame(wrap, item);
-
-  return wrap;
+  return el("div", { className: "post" },
+    el("a", { href: permalink, target: "_blank", rel: "noopener", textContent: "Open on LinkedIn" }),
+    el("iframe", {
+      src: item.embed,
+      height: 600,
+      title: item.type === "repost" ? "Embedded LinkedIn repost" : "Embedded LinkedIn post",
+      loading: "lazy",
+      allowFullscreen: true,
+    }));
 }
+
 function showPosts(box, posts, start = 0) {
   box.append(...posts.slice(start, start + 2).map(postItem));
   if (start + 2 >= posts.length) return;
@@ -272,5 +256,4 @@ async function loadContacts() {
 
 loadAbout();
 loadProjects();
-loadPosts();
 loadContacts();
