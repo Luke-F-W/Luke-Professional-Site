@@ -186,15 +186,14 @@ function postItem(item) {
     .replace("/embed/feed/update/", "/feed/update/")
     .split("?")[0];
 
+  const frame = document.createElement("iframe");
+  frame.src = item.embed;
+  frame.title = item.type === "repost" ? "Embedded LinkedIn repost" : "Embedded LinkedIn post";
+  frame.allowFullscreen = true;
+
   return el("div", { className: "post" },
     el("a", { href: permalink, target: "_blank", rel: "noopener", textContent: "Open on LinkedIn" }),
-    el("iframe", {
-      src: item.embed,
-      height: 600,
-      title: item.type === "repost" ? "Embedded LinkedIn repost" : "Embedded LinkedIn post",
-      loading: "lazy",
-      allowFullscreen: true,
-    }));
+    frame);
 }
 
 function showPosts(box, posts, start = 0) {

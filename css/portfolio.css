@@ -90,10 +90,10 @@ main { flex: 1; }
 .project h3 { margin: 0 0 0.25rem; font-size: 1.05rem; font-weight: 600; }
 .project p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
-/* posts */
-.posts { display: grid; gap: 1.25rem; max-width: 504px; }
+.posts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; max-width: 504px; }
+.post iframe { display: block; width: 100%; height: 600px; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; }
 .post > a { display: inline-block; margin-bottom: 0.4rem; font-size: 0.9rem; }
-.post iframe { display: block; width: 100%; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; }
+
 
 /* contact */
 .contacts { max-width: 36rem; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
